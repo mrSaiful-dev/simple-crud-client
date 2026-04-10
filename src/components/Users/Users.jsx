@@ -1,7 +1,11 @@
-import React from 'react';
+import React, { use } from 'react';
+import { useState } from 'react';
 
-const Users = () => {
-
+const Users = ({usersPromise}) => {
+    
+    const initialsUsers = use(usersPromise);
+    console.log(initialsUsers)
+    const [users, setUsers] = useState(initialsUsers);
 
 
     const handleAddUser = e => {
@@ -24,7 +28,11 @@ const Users = () => {
        })
        .then(res => res.json())
        .then(data => {
-            console.log(data )
+            console.log('data creating user in the db' , data )
+            if(data.insertedId){
+                alert('userid added successfully')
+            }
+            e.target.reset();
        })
 
     }
@@ -43,6 +51,16 @@ const Users = () => {
                     <input type="submit" value="submit" />
 
                 </form>
+
+
+                <p>..................</p>
+                <div>
+                   
+                    {
+                        users.map(user => <p id={user._id}>{user.name} : {user.email}</p>)
+                    }
+
+                </div>
             </div>
         </div>
     );

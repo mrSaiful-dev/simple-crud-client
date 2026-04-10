@@ -2,6 +2,9 @@
 import './App.css'
 import Users from './components/Users/Users'
 
+
+const usersPromise = fetch('http://localhost:3000/users').then(res => res.json());
+
 function App() {
   
   return (
@@ -9,7 +12,7 @@ function App() {
 
 
       <h1>simple crud operation</h1>
-      <Users></Users>
+      <Users usersPromise={usersPromise}></Users>
     </div>
   )
 }
