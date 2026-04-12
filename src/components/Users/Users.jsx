@@ -30,6 +30,11 @@ const Users = ({usersPromise}) => {
        .then(data => {
             console.log('data creating user in the db' , data )
             if(data.insertedId){
+                newUser._id = data.insertedId
+
+                const newUsers = [...users, newUser];
+                setUsers(newUsers);
+
                 alert('userid added successfully')
             }
             e.target.reset();
