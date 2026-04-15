@@ -8,6 +8,29 @@ const Users = ({usersPromise}) => {
     const [users, setUsers] = useState(initialsUsers);
 
 
+
+    const handleDeleteUser = (id) => {
+            console.log('delete user ', id)
+            fetch(`http://localhost:3000/users/${id}`,{
+                method: 'DELETE'
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log(
+                    'after delete ', data
+                );
+                if(data.deletedCount){
+                    alert('deleted data successfully');
+                    const remaining = users.filter(user => user._id !==id)
+                    setUsers(remaining)
+                }
+            })
+    }
+
+
+
+
+
     const handleAddUser = e => {
         e.preventDefault();
         const name = e.target.name.value;
@@ -15,6 +38,8 @@ const Users = ({usersPromise}) => {
         const newUser = {name, email};
         console.log(newUser);
 
+        
+        
 
         // create user in the database 
        fetch('http://localhost:3000/users', {
@@ -48,6 +73,7 @@ const Users = ({usersPromise}) => {
             <div>
 
                 <h1>this is user form </h1>
+                <h3>users: {users.length} </h3>
                 <form onSubmit={handleAddUser}>
                     <input type="text" name="name" id="" />
                     <br />
@@ -62,7 +88,11 @@ const Users = ({usersPromise}) => {
                 <div>
                    
                     {
-                        users.map(user => <p id={user._id}>{user.name} : {user.email}</p>)
+                        users.map(user => <p id={user._id}>{user.name} : {user.email} 
+                        <button onClick={() => handleDeleteUser(user._id)
+
+                        }> x </button>
+                        </p>)
                     }
 
                 </div>
